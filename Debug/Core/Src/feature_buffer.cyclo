@@ -1,0 +1,4 @@
+../Core/Src/feature_buffer.c:12:6:FeatureBuffer_Init	1
+../Core/Src/feature_buffer.c:16:6:FeatureBuffer_AddSample	2
+../Core/Src/feature_buffer.c:30:9:FeatureBuffer_IsFull	1
+../Core/Src/feature_buffer.c:34:8:FeatureBuffer_ComputeFeatures	3

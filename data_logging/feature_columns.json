@@ -1,0 +1,23 @@
+[
+  "accel_x",
+  "accel_y",
+  "accel_z",
+  "gyro_x",
+  "gyro_y",
+  "gyro_z",
+  "accel_magnitude",
+  "gyro_magnitude",
+  "accel_x_ma",
+  "accel_y_ma",
+  "accel_z_ma",
+  "gyro_x_ma",
+  "gyro_y_ma",
+  "gyro_z_ma",
+  "accel_x_diff",
+  "accel_y_diff",
+  "accel_z_diff",
+  "accel_std",
+  "gyro_std",
+  "accel_range",
+  "gyro_range"
+]

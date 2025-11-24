@@ -1,0 +1,4 @@
+../Core/Src/mpu6050.c:3:6:MPU_Init	2
+../Core/Src/mpu6050.c:26:9:MPU_Whoami	1
+../Core/Src/mpu6050.c:33:6:MPU_Read_Accel	1
+../Core/Src/mpu6050.c:49:6:MPU_Read_Gyro	1

@@ -1,0 +1,4 @@
+../Core/Src/mpu6050.c:3:6:MPU_Init	40	static
+../Core/Src/mpu6050.c:26:9:MPU_Whoami	40	static
+../Core/Src/mpu6050.c:33:6:MPU_Read_Accel	48	static
+../Core/Src/mpu6050.c:49:6:MPU_Read_Gyro	48	static

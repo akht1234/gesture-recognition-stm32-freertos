@@ -1,0 +1,4 @@
+../Core/Src/feature_buffer.c:12:6:FeatureBuffer_Init	16	static
+../Core/Src/feature_buffer.c:16:6:FeatureBuffer_AddSample	40	static
+../Core/Src/feature_buffer.c:30:9:FeatureBuffer_IsFull	16	static
+../Core/Src/feature_buffer.c:34:8:FeatureBuffer_ComputeFeatures	120	static

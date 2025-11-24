@@ -1,0 +1,96 @@
+
+================================================================================
+STM32 INTEGRATION GUIDE (SIMPLIFIED VERSION)
+================================================================================
+Generated: 2025-11-15 04:17:49
+
+⚠️  IMPORTANT NOTICE:
+This is a SIMPLIFIED version because pickle files were corrupted.
+The generated code includes:
+  ✅ Correct scaler parameters (21 features)
+  ✅ Feature engineering (buffer + computation)
+  ⚠️  SIMPLIFIED predictor (rule-based, not full Random Forest)
+
+ACCURACY EXPECTATION:
+  • Simplified predictor: ~60-75% accuracy
+  • Full Random Forest: ~89.9% accuracy
+
+TO GET FULL RANDOM FOREST:
+==========================
+You need to re-export your model from Kaggle. Add this to your notebook:
+
+```python
+import joblib
+
+# Save using joblib (more reliable than pickle)
+joblib.dump(rf_model, 'gesture_rf_model_v2.pkl', compress=3)
+joblib.dump(scaler, 'gesture_scaler_v2.pkl', compress=3)
+joblib.dump(label_encoder, 'label_encoder_v2.pkl', compress=3)
+
+print("✅ Models saved with joblib!")
+```
+
+Then download and run the full converter.
+
+GENERATED FILES:
+================
+✅ rf_model.h          - Model header
+✅ rf_model.c          - Scaler + simplified predictor
+✅ feature_buffer.h    - Feature engineering header  
+✅ feature_buffer.c    - Feature computation
+
+INTEGRATION STEPS:
+==================
+1. Copy all 4 files to your STM32 project
+
+2. Add to main.c:
+   #include "rf_model.h"
+   #include "feature_buffer.h"
+
+3. Create buffer:
+   FeatureBuffer_t sensor_buffer;
+   FeatureBuffer_Init(&sensor_buffer);
+
+4. In SensorTask, add samples:
+   FeatureBuffer_AddSample(&sensor_buffer, ax, ay, az, gx, gy, gz);
+
+5. When full, predict:
+   if (FeatureBuffer_IsFull(&sensor_buffer)) {
+       float features[RF_NUM_FEATURES];
+       float normalized[RF_NUM_FEATURES];
+       float confidence;
+       
+       FeatureBuffer_ComputeFeatures(&sensor_buffer, features);
+       RF_NormalizeFeatures(features, normalized);
+       uint8_t pred = RF_Predict_Simple(normalized, &confidence);
+       
+       printf("Gesture: %s (%.1f%%)\n", 
+              RF_GetClassName(pred), confidence*100);
+   }
+
+MEMORY USAGE:
+=============
+• Flash: ~5-10 KB (scaler + code)
+• RAM: ~1.2 KB (buffer: 50 samples × 6 axes × 4 bytes)
+
+PERFORMANCE:
+============
+• Buffer fill: 500ms @ 100Hz
+• Inference: <0.1ms (simplified)
+• Total latency: ~500ms
+
+TESTING:
+========
+The simplified predictor should give you:
+  • Basic gesture recognition (~60-75% accuracy)
+  • Fast inference
+  • Low memory usage
+
+For production use, re-export the full Random Forest model.
+
+================================================================================
+NEXT STEPS:
+1. Test with simplified predictor
+2. If accuracy is acceptable, use as-is
+3. If you need better accuracy, re-export pickle files from Kaggle
+================================================================================
